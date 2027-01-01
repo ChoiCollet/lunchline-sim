@@ -9,9 +9,7 @@
   --text: #1c2536;
   --text-mute: #667085;
   --amber: #e0a72e;
-  --green: #2f9e6e;
   --red: #d64545;
-  --purple: #8a63d2;
   --radius: 10px;
   font-family: "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
 }
@@ -75,6 +73,8 @@ body { margin: 0; background: var(--bg); color: var(--text); }
   color: white;
 }
 .panel-head h2 { font-size: 0.85rem; margin: 0; }
+.panel-note { margin: 0 12px 0 auto; font-size: 0.68rem; color: #ffd27a; }
+.panel-tick { font-size: 0.68rem; color: var(--sky-soft); font-variant-numeric: tabular-nums; }
 
 /* ---- 컨트롤 바: 세로 사이드바 대신 위쪽 가로형 그리드로, 스크롤 없이 한눈에 ---- */
 .controls-bar {
@@ -91,6 +91,7 @@ body { margin: 0; background: var(--bg); color: var(--text); }
   border-radius: 6px;
   padding: 3px 7px 5px;
   margin: 0;
+  min-width: 0; /* 긴 전략 이름이 옆 칸을 덮지 않게 */
   background: white;
 }
 .controls-bar legend {
@@ -102,7 +103,8 @@ body { margin: 0; background: var(--bg); color: var(--text); }
 .field { display: flex; flex-direction: column; gap: 1px; margin-bottom: 3px; }
 .field:last-child { margin-bottom: 0; }
 .field label { display: flex; justify-content: space-between; color: var(--text-mute); font-size: 0.66rem; }
-.field select, .field input[type="number"] {
+.field select {
+  width: 100%;
   padding: 2px 4px;
   border: 1px solid var(--line);
   border-radius: 5px;
@@ -126,7 +128,6 @@ body { margin: 0; background: var(--bg); color: var(--text); }
 }
 .btn.secondary { background: var(--line); color: var(--text); }
 .btn.danger { background: var(--red); color: white; }
-.btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
 /* ---- 무대: 캔버스 + 통계 + 로그를 같은 화면 안에 ---- */
 .stage { display: flex; flex-direction: column; }
@@ -145,7 +146,7 @@ body { margin: 0; background: var(--bg); color: var(--text); }
 
 .bottom-row {
   display: grid;
-  grid-template-columns: 1fr 1fr auto;
+  grid-template-columns: 1fr 1fr;
   gap: 6px;
   padding: 4px 8px;
   border-top: 1px solid var(--line);
@@ -163,6 +164,7 @@ body { margin: 0; background: var(--bg); color: var(--text); }
 }
 .legend span { display: inline-flex; align-items: center; gap: 3px; }
 .swatch { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.legend span:last-child .swatch { border: 1px solid #b97e00; }
 
 .eventlog {
   font-size: 0.62rem;
@@ -173,6 +175,7 @@ body { margin: 0; background: var(--bg); color: var(--text); }
 .eventlog li { padding: 1px 0; border-bottom: 1px dashed var(--line); }
 .eventlog li.caught { color: var(--red); }
 .eventlog li.success { color: var(--amber); }
+.eventlog li.empty { color: #98a2b3; }
 
 .foot-note {
   padding: 5px 16px 8px;
